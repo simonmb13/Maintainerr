@@ -108,13 +108,13 @@ const MainSettingsForm = ({
   const submit = async (data: GeneralSettingsFormValues) => {
     onClearError()
 
-    // The locale rides along in the form so it follows the usual Save flow,
-    // but it stays a browser preference: there are no user accounts, so a
-    // server-wide value would let one person change what everyone else sees.
-    const { locale, ...settingsPayload } = data
+    // The locale rides along in the form so it follows the usual Save flow.
+    // It is applied in this browser and also saved on the server, which
+    // builds the notification texts and so has no browser to ask.
+    const { locale } = data
 
     try {
-      await updateSettings(settingsPayload)
+      await updateSettings(data)
       await setLocale(locale)
       reset(data)
       onUpdated()
